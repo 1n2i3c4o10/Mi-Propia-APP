@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BiblioCandy — Plataforma educativa interactiva con juegos de palabras, parejas y cuestionarios.">
+    <meta name="theme-color" content="#2C1810">
+    <title>JUEGOS! :D</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="games.css">
+</head>
+<body>
+    <div id="app">
+        <!-- HEADER -->
+        <header id="main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <button id="secret-toggle" class="secret-btn" aria-label="Acceso Bibliotecaria" title="Acceso Bibliotecaria">📚</button>
+                    <h1>BiblioCandy</h1>
+                </div>
+                <button id="global-back" class="btn-back hidden">← Volver</button>
+            </div>
+        </header>
+
+        <!-- LANDING PAGE (Vista del Alumno — DEFAULT) -->
+        <main id="landing-page" class="view active">
+            <section class="hero">
+                <img src="logo.png" alt="BiblioCandy Logo" class="hero-logo">
+                <h2 class="hero-title">BiblioCandy</h2>
+                <p class="hero-sub">Tu biblioteca de juegos educativos</p>
+            </section>
+            <section class="code-section">
+                <h3>🔑 Ingresar Código de Juego</h3>
+                <div class="code-input-row">
+                    <input type="text" id="import-code-input" placeholder="Pega aquí tu código secreto..." maxlength="2000">
+                    <button id="import-btn" class="btn-primary">Cargar</button>
+                </div>
+            </section>
+            <section class="games-section">
+                <h3 class="section-heading">🎮 Juegos Disponibles</h3>
+                <div class="game-category">
+                    <h4 class="category-title">📝 Palabras</h4>
+                    <div class="game-cards-grid">
+                        <button class="game-card" data-game="wordsearch" data-requires="words"><span class="card-icon">🔍</span><h5>Sopa de Letras</h5><p>Encuentra palabras escondidas</p></button>
+                        <button class="game-card" data-game="anagrams" data-requires="words"><span class="card-icon">🔀</span><h5>Anagramas</h5><p>Reordena las letras</p></button>
+                        <button class="game-card" data-game="spellit" data-requires="words"><span class="card-icon">⌨️</span><h5>Deletréalo</h5><p>Completa las letras</p></button>
+                    </div>
+                </div>
+                <div class="game-category">
+                    <h4 class="category-title">🔗 Parejas</h4>
+                    <div class="game-cards-grid">
+                        <button class="game-card" data-game="memory" data-requires="pairs"><span class="card-icon">🃏</span><h5>Memoria</h5><p>Encuentra las parejas</p></button>
+                        <button class="game-card" data-game="matchup" data-requires="pairs"><span class="card-icon">🔗</span><h5>Match-up</h5><p>Conecta conceptos</p></button>
+                        <button class="game-card" data-game="crossword" data-requires="pairs"><span class="card-icon">✏️</span><h5>Crucigrama</h5><p>Cruza palabras y pistas</p></button>
+                        <button class="game-card" data-game="tictactoe" data-requires="pairs"><span class="card-icon">⭕</span><h5>3 en Raya</h5><p>Resuelve para marcar</p></button>
+                    </div>
+                </div>
+                <div class="game-category">
+                    <h4 class="category-title">❓ Cuestionario</h4>
+                    <div class="game-cards-grid">
+                        <button class="game-card" data-game="multiplechoice" data-requires="quiz"><span class="card-icon">📋</span><h5>Opción Múltiple</h5><p>Trivia con temporizador</p></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- PANEL DE LA BIBLIOTECARIA (OCULTO) -->
+        <main id="editor-mode" class="view">
+            <div class="editor-container">
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-tab="words">📝 Palabras</button>
+                    <button class="tab-btn" data-tab="pairs">🔗 Parejas</button>
+                    <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+                </div>
+                <div id="tab-words" class="tab-content active">
+                    <div class="input-section">
+                        <h2>Lista de Palabras</h2>
+                        <p class="section-desc">Para Sopa de Letras, Anagramas y Deletreo.</p>
+                        <div class="input-row">
+                            <input type="text" id="word-input" placeholder="Escribe una palabra..." maxlength="20">
+                            <button id="add-word-btn" class="btn-primary">+ Agregar</button>
+                        </div>
+                        <ul id="words-list" class="items-list"></ul>
+                        <div class="actions-bar">
+                            <button id="save-words-btn" class="btn-save">💾 Guardar</button>
+                            <button id="clear-words-btn" class="btn-clear">🗑️ Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab-pairs" class="tab-content">
+                    <div class="input-section">
+                        <h2>Parejas de Conceptos</h2>
+                        <p class="section-desc">Para Memoria, Match-up, Crucigrama y 3 en Raya.</p>
+                        <div class="input-row pair-row">
+                            <input type="text" id="pair-term" placeholder="Término..." maxlength="30">
+                            <span class="pair-arrow">↔</span>
+                            <input type="text" id="pair-def" placeholder="Definición..." maxlength="60">
+                            <button id="add-pair-btn" class="btn-primary">+ Agregar</button>
+                        </div>
+                        <ul id="pairs-list" class="items-list"></ul>
+                        <div class="actions-bar">
+                            <button id="save-pairs-btn" class="btn-save">💾 Guardar</button>
+                            <button id="clear-pairs-btn" class="btn-clear">🗑️ Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab-quiz" class="tab-content">
+                    <div class="input-section">
+                        <h2>Preguntas del Cuestionario</h2>
+                        <p class="section-desc">Opción A siempre es la correcta (se baraja automáticamente).</p>
+                        <div class="quiz-form">
+                            <input type="text" id="quiz-question" placeholder="Pregunta..." maxlength="120">
+                            <div class="quiz-options-grid">
+                                <input type="text" id="quiz-opt-a" placeholder="✔ Opción A (correcta)" maxlength="60">
+                                <input type="text" id="quiz-opt-b" placeholder="Opción B" maxlength="60">
+                                <input type="text" id="quiz-opt-c" placeholder="Opción C" maxlength="60">
+                                <input type="text" id="quiz-opt-d" placeholder="Opción D" maxlength="60">
+                            </div>
+                            <button id="add-quiz-btn" class="btn-primary btn-full">+ Agregar Pregunta</button>
+                        </div>
+                        <ul id="quiz-list" class="items-list"></ul>
+                        <div class="actions-bar">
+                            <button id="save-quiz-btn" class="btn-save">💾 Guardar</button>
+                            <button id="clear-quiz-btn" class="btn-clear">🗑️ Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="export-section">
+                <h3>📤 Generar Código Secreto</h3>
+                <p>Comparte este código con tus alumnos para que carguen los juegos.</p>
+                <button id="export-btn" class="btn-export">Generar Código</button>
+                <div id="export-display" class="export-display hidden">
+                    <textarea id="game-code" readonly rows="3"></textarea>
+                    <button id="copy-code-btn" class="btn-copy">📋 Copiar</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ÁREA DE JUEGO ACTIVO -->
+        <main id="game-area" class="view">
+            <div class="game-hud">
+                <span id="game-timer" class="hud-item hud-left">⏱ 00:00</span>
+                <h2 id="game-title" class="hud-title"></h2>
+                <span id="game-score" class="hud-item hud-right">⭐ 0</span>
+            </div>
+            <div id="game-container"></div>
+            <div id="game-win-overlay" class="win-overlay hidden">
+                <div class="win-card">
+                    <h2>🎉 ¡Felicidades!</h2>
+                    <p id="win-message"></p>
+                    <div class="win-stats">
+                        <span id="win-score"></span>
+                        <span id="win-time"></span>
+                    </div>
+                    <button id="play-again-btn" class="btn-primary">🔄 Jugar de Nuevo</button>
+                    <button id="back-from-win" class="btn-save">← Elegir otro Juego</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer id="main-footer">
+            <div class="footer-shelf"></div>
+            <div class="footer-controls">
+                <button id="install-btn" class="footer-btn hidden">📲 Instalar App</button>
+                <button id="theme-toggle" class="footer-btn" aria-label="Cambiar tema">
+                    <span id="theme-icon">🌙</span> <span id="theme-label">Modo Noche</span>
+                </button>
+            </div>
+            <p class="footer-copy">📚 <strong>BiblioCandy</strong> — Plataforma Educativa © 2026</p>
+        </footer>
+    </div>
+
+    <script src="games.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

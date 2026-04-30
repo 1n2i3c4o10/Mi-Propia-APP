@@ -1,0 +1,17 @@
+{
+    "name": "BiblioCandy",
+    "short_name": "BiblioCandy",
+    "description": "Plataforma educativa interactiva con juegos de palabras, parejas y cuestionarios.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#2C1810",
+    "theme_color": "#C9A84C",
+    "icons": [
+        {
+            "src": "logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
